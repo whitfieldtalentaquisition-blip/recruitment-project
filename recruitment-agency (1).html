@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexara Partners — Executive Search & Leadership Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#B8953F;
+  --gold-light:#D4AF6A;
+  --gold-pale:#F5EDD8;
+  --navy:#0B1628;
+  --navy-mid:#1A2E4A;
+  --navy-soft:#243552;
+  --slate:#5C6E8A;
+  --slate-light:#8899B0;
+  --off-white:#F8F6F2;
+  --white:#FFFFFF;
+  --text-body:#2C3A4A;
+  --border:#E2DDD6;
+  --border-dark:rgba(255,255,255,0.12);
+  --ff-display:'Playfair Display',Georgia,serif;
+  --ff-body:'Inter',system-ui,sans-serif;
+  --shadow-card:0 2px 20px rgba(11,22,40,0.08);
+  --shadow-hover:0 8px 40px rgba(11,22,40,0.14);
+  --radius:4px;
+  --radius-lg:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);color:var(--text-body);background:var(--white);font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:var(--ff-display);font-weight:500;line-height:1.2}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,22,40,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dark)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--ff-display);color:var(--white);font-size:1.35rem;letter-spacing:0.02em;cursor:pointer}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.875rem;font-weight:400;letter-spacing:0.03em;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:0.5rem 1.25rem;border-radius:var(--radius);font-weight:500;font-size:0.875rem!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--gold-light)!important}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(184,149,63,0.08) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 40%,transparent 100%)}
+.hero-content{max-width:1200px;margin:0 auto;padding:8rem 2rem 6rem;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+.hero-eyebrow span{color:var(--gold);font-size:0.8rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,4vw,3.8rem);color:var(--white);margin-bottom:1.5rem;font-weight:400}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-desc{color:rgba(255,255,255,0.65);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.8;max-width:480px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);padding:0.875rem 2rem;border-radius:var(--radius);font-weight:600;font-size:0.9rem;cursor:pointer;border:none;transition:all 0.2s;letter-spacing:0.02em}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--white);padding:0.875rem 2rem;border-radius:var(--radius);font-weight:400;font-size:0.9rem;cursor:pointer;border:1px solid rgba(255,255,255,0.3);transition:all 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.hero-stat{background:rgba(255,255,255,0.05);border:1px solid var(--border-dark);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color 0.3s}
+.hero-stat:hover{border-color:rgba(184,149,63,0.4)}
+.hero-stat .num{font-family:var(--ff-display);font-size:2.2rem;color:var(--white);margin-bottom:0.25rem}
+.hero-stat .num span{color:var(--gold)}
+.hero-stat .label{color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase}
+
+/* PARTNER STRIP */
+.partner-strip{background:var(--navy-mid);border-top:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark);padding:1.25rem 0;overflow:hidden}
+.strip-label{text-align:center;color:rgba(255,255,255,0.3);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem}
+.marquee-track{display:flex;gap:3rem;animation:marquee 35s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.partner-pill{white-space:nowrap;color:rgba(255,255,255,0.45);font-size:0.8rem;font-weight:500;letter-spacing:0.05em;padding:0.35rem 1rem;border:1px solid rgba(255,255,255,0.1);border-radius:30px;transition:all 0.2s}
+.partner-pill:hover{color:var(--gold);border-color:rgba(184,149,63,0.4)}
+
+/* SECTION COMMONS */
+section{padding:6rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-eyebrow{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.section-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.section-eyebrow span{color:var(--gold);font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy);margin-bottom:1rem}
+.section-title.light{color:var(--white)}
+.section-sub{color:var(--slate);font-size:1rem;max-width:520px;line-height:1.8}
+.section-sub.light{color:rgba(255,255,255,0.6)}
+.section-header{margin-bottom:3.5rem}
+
+/* SERVICES */
+.services{background:var(--off-white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;transition:all 0.3s;cursor:default}
+.service-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px);border-color:var(--gold)}
+.service-icon{width:44px;height:44px;background:var(--gold-pale);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.service-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.service-card h3{font-size:1.1rem;color:var(--navy);margin-bottom:0.625rem}
+.service-card p{color:var(--slate);font-size:0.875rem;line-height:1.75}
+
+/* AUDIENCE SPLIT */
+.audience{background:var(--navy)}
+.audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,0.06);border-radius:var(--radius-lg);overflow:hidden}
+.audience-card{background:var(--navy);padding:3rem;transition:background 0.3s;cursor:pointer}
+.audience-card:hover{background:var(--navy-mid)}
+.aud-tag{display:inline-block;background:rgba(184,149,63,0.15);color:var(--gold);font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.75rem;border-radius:30px;margin-bottom:1.25rem}
+.audience-card h3{font-size:1.5rem;color:var(--white);margin-bottom:0.875rem}
+.audience-card p{color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.8;margin-bottom:1.75rem}
+.aud-list{list-style:none;margin-bottom:2rem}
+.aud-list li{color:rgba(255,255,255,0.6);font-size:0.875rem;padding:0.4rem 0;display:flex;align-items:center;gap:0.75rem}
+.aud-list li::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.btn-aud{display:inline-flex;align-items:center;gap:0.5rem;background:var(--gold);color:var(--navy);padding:0.75rem 1.5rem;border-radius:var(--radius);font-weight:600;font-size:0.875rem;border:none;cursor:pointer;transition:all 0.2s}
+.btn-aud:hover{background:var(--gold-light)}
+.btn-aud svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* PARTNERS GRID */
+.partners-section{background:var(--white)}
+.partners-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.partner-tile{border:1px solid var(--border);border-radius:var(--radius);padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;min-height:80px;transition:all 0.25s;cursor:default}
+.partner-tile:hover{border-color:var(--gold);background:var(--gold-pale)}
+.partner-tile .p-name{font-size:0.72rem;font-weight:600;color:var(--slate);letter-spacing:0.04em;text-align:center;line-height:1.3}
+.partner-tile .p-dot{width:24px;height:24px;border-radius:50%;background:var(--off-white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--slate-light);flex-shrink:0}
+.partners-note{text-align:center;margin-top:2rem;color:var(--slate-light);font-size:0.825rem}
+
+/* JOBS */
+.jobs-section{background:var(--off-white)}
+.search-bar{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.search-input{flex:1;min-width:200px;padding:0.875rem 1.25rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--ff-body);font-size:0.9rem;color:var(--text-body);background:var(--white);outline:none;transition:border-color 0.2s}
+.search-input:focus{border-color:var(--gold)}
+.search-btn{background:var(--navy);color:var(--white);border:none;padding:0.875rem 1.75rem;border-radius:var(--radius);font-family:var(--ff-body);font-weight:500;font-size:0.9rem;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.search-btn:hover{background:var(--navy-soft)}
+.filter-row{display:flex;gap:0.75rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.filter-chip{padding:0.4rem 1rem;border:1px solid var(--border);border-radius:30px;font-size:0.8rem;color:var(--slate);cursor:pointer;background:var(--white);transition:all 0.2s;font-family:var(--ff-body)}
+.filter-chip:hover,.filter-chip.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.jobs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.job-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:all 0.25s;cursor:pointer;position:relative}
+.job-card:hover{box-shadow:var(--shadow-hover);border-color:var(--gold)}
+.job-badge{display:inline-block;background:var(--gold-pale);color:var(--gold);font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.625rem;border-radius:3px;margin-bottom:0.875rem}
+.job-badge.new{background:#EBF7F0;color:#1D7A4F}
+.job-card h3{font-size:1rem;color:var(--navy);margin-bottom:0.375rem;font-family:var(--ff-body);font-weight:600}
+.job-card .company{color:var(--slate);font-size:0.875rem;margin-bottom:1rem}
+.job-meta{display:flex;gap:1rem;flex-wrap:wrap}
+.job-meta span{display:flex;align-items:center;gap:0.35rem;color:var(--slate-light);font-size:0.8rem}
+.job-meta svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}
+.job-card .apply-hint{position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);opacity:0;transition:opacity 0.2s;color:var(--gold);font-size:0.8rem;font-weight:500}
+.job-card:hover .apply-hint{opacity:1}
+.view-all{display:block;text-align:center;margin-top:2rem;color:var(--gold);font-weight:500;font-size:0.9rem;cursor:pointer;text-decoration:none;letter-spacing:0.03em}
+
+/* LEADERSHIP */
+.leadership{background:var(--white)}
+.leaders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.leader-card{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all 0.3s;cursor:default}
+.leader-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.leader-avatar{height:200px;background:var(--navy-mid);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.leader-avatar::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,22,40,0.6) 0%,transparent 50%)}
+.avatar-initials{font-family:var(--ff-display);font-size:2.8rem;color:var(--gold);opacity:0.7}
+.leader-info{padding:1.25rem}
+.leader-info h3{font-size:0.95rem;color:var(--navy);margin-bottom:0.2rem;font-family:var(--ff-body);font-weight:600}
+.leader-info .role{color:var(--gold);font-size:0.775rem;font-weight:500;margin-bottom:0.5rem}
+.leader-info .bio{color:var(--slate);font-size:0.8rem;line-height:1.65}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--navy-mid)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:rgba(255,255,255,0.05);border:1px solid var(--border-dark);border-radius:var(--radius-lg);padding:2rem;transition:border-color 0.3s}
+.testi-card:hover{border-color:rgba(184,149,63,0.3)}
+.stars{display:flex;gap:3px;margin-bottom:1.25rem}
+.star{width:14px;height:14px;fill:var(--gold)}
+.testi-card blockquote{color:rgba(255,255,255,0.75);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:0.75rem}
+.testi-av{width:38px;height:38px;border-radius:50%;background:rgba(184,149,63,0.2);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:var(--gold);flex-shrink:0}
+.testi-name{color:var(--white);font-size:0.875rem;font-weight:500}
+.testi-co{color:rgba(255,255,255,0.4);font-size:0.75rem}
+
+/* CTA BAND */
+.cta-band{background:var(--gold);padding:5rem 0}
+.cta-inner{text-align:center}
+.cta-inner h2{font-size:clamp(1.8rem,3vw,2.8rem);color:var(--navy);margin-bottom:1rem}
+.cta-inner p{color:rgba(11,22,40,0.7);margin-bottom:2rem;font-size:1rem}
+.cta-inner .btn-navy{background:var(--navy);color:var(--white);padding:0.875rem 2.25rem;border-radius:var(--radius);font-weight:600;font-size:0.9rem;border:none;cursor:pointer;transition:background 0.2s}
+.cta-inner .btn-navy:hover{background:var(--navy-soft)}
+
+/* MODAL / OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px)}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:var(--radius-lg);padding:2.5rem;width:90%;max-width:460px;position:relative;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform 0.3s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;cursor:pointer;color:var(--slate-light);font-size:1.25rem;line-height:1;transition:color 0.2s}
+.modal-close:hover{color:var(--navy)}
+.modal h2{font-size:1.4rem;color:var(--navy);margin-bottom:0.375rem}
+.modal .modal-sub{color:var(--slate);font-size:0.875rem;margin-bottom:1.75rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.8rem;font-weight:500;color:var(--text-body);margin-bottom:0.4rem;letter-spacing:0.02em}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--ff-body);font-size:0.9rem;color:var(--text-body);outline:none;transition:border-color 0.2s;background:var(--white)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.modal .btn-submit{width:100%;background:var(--navy);color:var(--white);border:none;padding:0.875rem;border-radius:var(--radius);font-family:var(--ff-body);font-weight:600;font-size:0.9rem;cursor:pointer;transition:background 0.2s;margin-top:0.5rem}
+.modal .btn-submit:hover{background:var(--navy-soft)}
+.modal-switch{text-align:center;margin-top:1.25rem;color:var(--slate);font-size:0.825rem}
+.modal-switch a{color:var(--gold);cursor:pointer;font-weight:500}
+.modal-tabs{display:flex;gap:0;margin-bottom:2rem;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.modal-tab{flex:1;padding:0.625rem;font-family:var(--ff-body);font-size:0.85rem;border:none;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--slate);font-weight:400}
+.modal-tab.active{background:var(--navy);color:var(--white);font-weight:500}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:1px solid var(--border-dark);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{display:block;margin-bottom:1rem;cursor:pointer}
+.footer-brand p{color:rgba(255,255,255,0.45);font-size:0.85rem;line-height:1.75;max-width:260px}
+.footer-col h4{color:var(--white);font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.25rem;font-family:var(--ff-body)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:0.75rem}
+.footer-col a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:0.85rem;transition:color 0.2s;cursor:pointer}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border-dark);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{color:rgba(255,255,255,0.3);font-size:0.8rem}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.8rem;transition:color 0.2s}
+.footer-legal a:hover{color:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;gap:3rem;padding-top:6rem}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .audience-grid{grid-template-columns:1fr}
+  .partners-grid{grid-template-columns:repeat(4,1fr)}
+  .jobs-grid{grid-template-columns:1fr}
+  .leaders-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;position:fixed;top:68px;left:0;right:0;background:var(--navy);flex-direction:column;padding:1.5rem 2rem;gap:1rem;border-bottom:1px solid var(--border-dark)}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex}
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr}
+  .partners-grid{grid-template-columns:repeat(3,1fr)}
+  .leaders-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:4rem 0}
+}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--navy);color:var(--white);padding:1rem 1.5rem;border-radius:var(--radius-lg);font-size:0.875rem;border-left:3px solid var(--gold);transform:translateY(100px);opacity:0;transition:all 0.4s;z-index:999;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="scrollTo(0,0)">Nexara<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#opportunities">Opportunities</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#" onclick="openModal('login')" class="nav-cta">Sign In</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow"><span>Global Executive Search</span></div>
+      <h1>We find leaders who <em>define</em> what comes next</h1>
+      <p class="hero-desc">Nexara Partners connects the world's most influential organizations with exceptional executive talent. A trusted network spanning 60+ partner firms, 40 countries, and every major industry vertical.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('opportunities').scrollIntoView({behavior:'smooth'})">Browse Opportunities</button>
+        <button class="btn-outline" onclick="openModal('employer')">Hire with Us</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">60<span>+</span></div><div class="label">Partner firms globally</div></div>
+      <div class="hero-stat"><div class="num">40<span>+</span></div><div class="label">Countries represented</div></div>
+      <div class="hero-stat"><div class="num">4,200<span>+</span></div><div class="label">Executives placed</div></div>
+      <div class="hero-stat"><div class="num">94<span>%</span></div><div class="label">Placement retention rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER STRIP -->
+<div class="partner-strip">
+  <p class="strip-label">Trusted by 60+ global partner organisations</p>
+  <div style="overflow:hidden">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>What We Do</span></div>
+      <h2 class="section-title">End-to-end leadership solutions</h2>
+      <p class="section-sub">From succession planning to urgent interim appointments, our practice spans the full executive talent lifecycle.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>Executive Search</h3>
+        <p>Retained search at C-suite and board level, combining deep market intelligence with discreet candidate development for roles that define organizational direction.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 20H7M12 16V4M7 9l5-5 5 5"/></svg></div>
+        <h3>Leadership Advisory</h3>
+        <p>Organizational diagnostics, succession planning, and leadership capability assessments that prepare your bench for the demands of tomorrow's business environment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg></div>
+        <h3>Board Services</h3>
+        <p>Non-executive director and independent board member recruitment, with governance expertise across publicly listed, private equity, and not-for-profit mandates.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Interim Management</h3>
+        <p>Rapid deployment of proven executives for transformation programmes, M&A integration, crisis management, and critical coverage during permanent recruitment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z"/></svg></div>
+        <h3>Diversity & Inclusion</h3>
+        <p>Structured inclusion-led search methodology ensuring diverse shortlists and equitable processes, without compromising on the quality standard your mandate demands.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>Market Intelligence</h3>
+        <p>Proprietary compensation benchmarking, talent mapping, and competitor landscape reports that give your leadership team an informational edge in the talent market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE SPLIT -->
+<section class="audience">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>Who We Serve</span></div>
+      <h2 class="section-title light">Two paths. One standard of excellence.</h2>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card" onclick="openModal('register-candidate')">
+        <div class="aud-tag">For Candidates</div>
+        <h3>Advance your executive career</h3>
+        <p>Access confidential mandates and the relationships that open doors at the highest levels of business worldwide.</p>
+        <ul class="aud-list">
+          <li>Curated C-suite and board opportunities</li>
+          <li>Confidential career representation</li>
+          <li>Market intelligence and compensation data</li>
+          <li>Guidance from dedicated search consultants</li>
+          <li>Global network across 40+ countries</li>
+        </ul>
+        <button class="btn-aud">Register as Candidate <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="audience-card" onclick="openModal('employer')">
+        <div class="aud-tag">For Employers</div>
+        <h3>Build your leadership team</h3>
+        <p>Retain us for mandates where quality of hire is non-negotiable. We bring rigour, discretion, and a proven track record at every level.</p>
+        <ul class="aud-list">
+          <li>Retained and contingency search mandates</li>
+          <li>Board-level and NED appointments</li>
+          <li>Succession and pipeline planning</li>
+          <li>60+ partner firms across all sectors</li>
+          <li>94% placement retention over 18 months</li>
+        </ul>
+        <button class="btn-aud">Submit a Brief <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section" id="partners">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>Partner Network</span></div>
+      <h2 class="section-title">60+ firms. Every sector. Every market.</h2>
+      <p class="section-sub">Our partner ecosystem spans financial services, technology, healthcare, energy, consumer, and the public sector across six continents.</p>
+    </div>
+    <div class="partners-grid" id="partnersGrid"></div>
+    <p class="partners-note">And 14 additional sector-specialist partner firms not listed publicly. <a href="#" onclick="openModal('employer')" style="color:var(--gold)">Enquire about our full network →</a></p>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="jobs-section" id="opportunities">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>Active Mandates</span></div>
+      <h2 class="section-title">Current opportunities</h2>
+      <p class="section-sub">A selection of active searches. Many of our mandates are confidential — register to access the full pipeline.</p>
+    </div>
+    <div class="search-bar">
+      <input class="search-input" type="text" placeholder="Role, sector, or keyword…" id="jobSearch" oninput="filterJobs()"/>
+      <input class="search-input" type="text" placeholder="Location" id="locSearch" oninput="filterJobs()" style="max-width:200px"/>
+      <button class="search-btn">Search</button>
+    </div>
+    <div class="filter-row" id="filterRow"></div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+    <a class="view-all" onclick="openModal('register-candidate')">View all 47 live mandates — register to unlock →</a>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership" id="leadership">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>Our Team</span></div>
+      <h2 class="section-title">The people behind the placements</h2>
+      <p class="section-sub">Our consultants bring prior careers in the industries they search, giving you insight no generalist firm can match.</p>
+    </div>
+    <div class="leaders-grid" id="leadersGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow"><span>Client Voices</span></div>
+      <h2 class="section-title light">What our clients say</h2>
+    </div>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Ready to find your next leader?</h2>
+      <p>Share your brief and a senior consultant will respond within one business day.</p>
+      <button class="btn-navy" onclick="openModal('employer')">Start a Conversation</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo footer-brand" onclick="scrollTo(0,0)">Nexara<span>.</span></div>
+        <p>A global executive search and leadership advisory firm with 60+ partner organisations worldwide. Placing exceptional leaders since 2009.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a>Executive Search</a></li>
+          <li><a>Board Services</a></li>
+          <li><a>Leadership Advisory</a></li>
+          <li><a>Interim Management</a></li>
+          <li><a>Market Intelligence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a>About Us</a></li>
+          <li><a onclick="document.getElementById('leadership').scrollIntoView({behavior:'smooth'})">Leadership Team</a></li>
+          <li><a onclick="document.getElementById('partners').scrollIntoView({behavior:'smooth'})">Partner Network</a></li>
+          <li><a>Insights</a></li>
+          <li><a>Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a>London, UK</a></li>
+          <li><a>New York, US</a></li>
+          <li><a>Dubai, UAE</a></li>
+          <li><a>Singapore</a></li>
+          <li><a>Lagos, Nigeria</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Nexara Partners. All rights reserved.</p>
+      <div class="footer-legal">
+        <a>Privacy Policy</a>
+        <a>Terms of Service</a>
+        <a>Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeOverlay()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const PARTNERS = [
+  'Apex Capital','Blue Ridge Ventures','Clearwater Group','Delta Advisory',
+  'Eagle Peak Partners','Fortis Global','Greenwich Associates','Harbor Street',
+  'Ironclad Capital','Jupiter Advisory','Keystone Partners','Luminary Group',
+  'Meridian Capital','Northstar Advisory','Olympus Partners','Pinnacle Group',
+  'Quantum Capital','Redwood Partners','Summit Advisory','Titan Group',
+  'Ultima Partners','Vertex Capital','Westbrook Partners','Xenon Advisory',
+  'Yale Capital','Zenith Partners','Arcadia Group','Bridgestone Advisory',
+  'Cascade Partners','Dumont Capital','Ember Group','Falcon Advisory',
+  'Granite Partners','Helios Capital','Indus Advisory','Jasper Group',
+  'Kestrel Partners','Lynx Capital','Mast Advisory','Nordic Partners',
+  'Onyx Capital','Pilot Advisory','Quorum Group','Ridge Partners',
+  'Solar Capital','Tempest Advisory','Union Partners','Vantage Group',
+  'Willow Capital','Crossroads Advisory'
+];
+
+const JOBS = [
+  {title:'Chief Executive Officer',company:'Global Fintech Platform',location:'London, UK',type:'Permanent',sector:'Financial Services',salary:'£500k+',new:false},
+  {title:'Chief Technology Officer',company:'Series C Health-Tech',location:'New York, US',type:'Permanent',sector:'Technology',salary:'$380k+',new:true},
+  {title:'Group CFO',company:'FTSE 250 Retailer',location:'London, UK',type:'Permanent',sector:'Retail',salary:'£350k+',new:false},
+  {title:'Chief Marketing Officer',company:'Global Consumer Brand',location:'Dubai, UAE',type:'Permanent',sector:'Consumer',salary:'$300k+',new:true},
+  {title:'Interim CFO',company:'PE-Backed Logistics Co.',location:'Frankfurt, DE',type:'Interim',sector:'Logistics',salary:'€2.5k/day',new:false},
+  {title:'Non-Executive Director',company:'Listed Energy Company',location:'Lagos, NG',type:'NED',sector:'Energy',salary:'Competitive',new:true},
+  {title:'Chief People Officer',company:'Global Professional Svc.',location:'Singapore',type:'Permanent',sector:'Professional Services',salary:'$320k+',new:false},
+  {title:'General Counsel',company:'High-Growth SaaS',location:'Remote',type:'Permanent',sector:'Technology',salary:'$280k+',new:true},
+];
+
+const SECTORS=['All','Financial Services','Technology','Consumer','Energy','Professional Services','Retail','Logistics'];
+
+const LEADERS=[
+  {name:'Victoria Hargrove',role:'Managing Partner & CEO',initials:'VH',bio:'25 years in global executive search. Former Partner at Korn Ferry, led 300+ C-suite placements across 35 countries.'},
+  {name:'James Okonkwo',role:'Partner, Financial Services',initials:'JO',bio:'Ex-Goldman Sachs Managing Director. Leads our global financial services practice across banking, asset management, and fintech.'},
+  {name:'Priya Sharma',role:'Partner, Technology',initials:'PS',bio:'Previously VP Engineering at Amazon Web Services. Deep networks across Silicon Valley, Tel Aviv, and Southeast Asia tech ecosystems.'},
+  {name:'Marc Delacroix',role:'Partner, Continental Europe',initials:'MD',bio:'Based in Paris. Former McKinsey Partner and Head of Human Capital Practice for EMEA. Trilingual: English, French, German.'},
+];
+
+const TESTIS=[
+  {quote:'Nexara identified our CEO within 9 weeks. The shortlist quality was extraordinary — every candidate was genuinely transformational. Worth every penny.',name:'Sarah Chen',co:'Chair, Clearwater Group',initials:'SC'},
+  {quote:'As a candidate, I found the process refreshingly transparent. My consultant understood my ambitions and placed me in a role that exceeded every expectation.',name:'David Osei',co:'CFO, Apex Capital Partners',initials:'DO'},
+  {quote:'Their Africa practice is unmatched. When we needed a Group CEO for our Nigerian expansion, Nexara delivered a shortlist of calibre we could not have found ourselves.',name:'Amara Nwosu',co:'CEO, Lagos Infrastructure Fund',initials:'AN'},
+];
+
+// Populate marquee
+const marquee = document.getElementById('marquee');
+const doubled = [...PARTNERS,...PARTNERS];
+marquee.innerHTML = doubled.map(p=>`<span class="partner-pill">${p}</span>`).join('');
+
+// Populate partners grid
+const partnersGrid = document.getElementById('partnersGrid');
+partnersGrid.innerHTML = PARTNERS.slice(0,48).map(p=>{
+  const init = p.split(' ').map(w=>w[0]).join('').slice(0,2);
+  return `<div class="partner-tile"><div class="p-dot">${init}</div><div class="p-name">${p}</div></div>`;
+}).join('');
+
+// Populate filter chips
+const filterRow = document.getElementById('filterRow');
+let activeFilter = 'All';
+filterRow.innerHTML = SECTORS.map(s=>`<button class="filter-chip${s==='All'?' active':''}" onclick="setFilter('${s}',this)">${s}</button>`).join('');
+
+function setFilter(s,el){
+  activeFilter=s;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filterJobs();
+}
+
+function filterJobs(){
+  const q = document.getElementById('jobSearch').value.toLowerCase();
+  const loc = document.getElementById('locSearch').value.toLowerCase();
+  const filtered = JOBS.filter(j=>{
+    const matchSector = activeFilter==='All'||j.sector===activeFilter;
+    const matchQ = !q||(j.title+j.company+j.sector).toLowerCase().includes(q);
+    const matchLoc = !loc||j.location.toLowerCase().includes(loc);
+    return matchSector&&matchQ&&matchLoc;
+  });
+  renderJobs(filtered);
+}
+
+function renderJobs(list){
+  const grid = document.getElementById('jobsGrid');
+  if(!list.length){grid.innerHTML='<p style="color:var(--slate);grid-column:1/-1">No mandates match your search. <a onclick="openModal(\'register-candidate\')" style="color:var(--gold);cursor:pointer">Register to access our full pipeline →</a></p>';return;}
+  grid.innerHTML = list.map(j=>`
+    <div class="job-card" onclick="openModal('apply','${j.title}')">
+      <div class="job-badge${j.new?' new':''}">${j.new?'New — ':''}${j.type}</div>
+      <h3>${j.title}</h3>
+      <p class="company">${j.company}</p>
+      <div class="job-meta">
+        <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>${j.location}</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${j.sector}</span>
+        <span>${j.salary}</span>
+      </div>
+      <span class="apply-hint">Apply in confidence →</span>
+    </div>
+  `).join('');
+}
+renderJobs(JOBS);
+
+// Leaders
+document.getElementById('leadersGrid').innerHTML = LEADERS.map(l=>`
+  <div class="leader-card">
+    <div class="leader-avatar"><div class="avatar-initials">${l.initials}</div></div>
+    <div class="leader-info">
+      <h3>${l.name}</h3>
+      <p class="role">${l.role}</p>
+      <p class="bio">${l.bio}</p>
+    </div>
+  </div>
+`).join('');
+
+// Testimonials
+document.getElementById('testiGrid').innerHTML = TESTIS.map(t=>`
+  <div class="testi-card">
+    <div class="stars">${'<svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}</div>
+    <blockquote>"${t.quote}"</blockquote>
+    <div class="testi-author">
+      <div class="testi-av">${t.initials}</div>
+      <div><p class="testi-name">${t.name}</p><p class="testi-co">${t.co}</p></div>
+    </div>
+  </div>
+`).join('');
+
+// MODALS
+const MODALS = {
+  login:`
+    <h2>Welcome back</h2>
+    <p class="modal-sub">Sign in to access your candidate profile and active mandates.</p>
+    <div class="modal-tabs"><button class="modal-tab active" onclick="switchTab(this,'candidate')">Candidate</button><button class="modal-tab" onclick="switchTab(this,'employer')">Employer</button></div>
+    <div class="form-group"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+    <button class="btn-submit" onclick="fakeSubmit('Welcome back!')">Sign In</button>
+    <p class="modal-switch">No account? <a onclick="openModal('register-candidate')">Create one →</a> &nbsp;|&nbsp; <a>Forgot password</a></p>
+  `,
+  'register-candidate':`
+    <h2>Join as a Candidate</h2>
+    <p class="modal-sub">Register confidentially and gain access to our full pipeline of executive mandates.</p>
+    <div class="form-row">
+      <div class="form-group"><label>First name</label><input type="text" placeholder="Victoria"/></div>
+      <div class="form-group"><label>Last name</label><input type="text" placeholder="Hargrove"/></div>
+    </div>
+    <div class="form-group"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
+    <div class="form-group"><label>Current title</label><input type="text" placeholder="Chief Financial Officer"/></div>
+    <div class="form-group"><label>Sector</label>
+      <select><option>Financial Services</option><option>Technology</option><option>Consumer</option><option>Energy</option><option>Professional Services</option><option>Healthcare</option><option>Other</option></select>
+    </div>
+    <div class="form-group"><label>Compensation range</label>
+      <select><option>£150k–£250k</option><option>£250k–£400k</option><option>£400k–£600k</option><option>£600k+</option></select>
+    </div>
+    <button class="btn-submit" onclick="fakeSubmit('Registration received! A consultant will be in touch within 48 hours.')">Create Account</button>
+    <p class="modal-switch">Already registered? <a onclick="openModal('login')">Sign in →</a></p>
+  `,
+  employer:`
+    <h2>Submit a brief</h2>
+    <p class="modal-sub">Tell us about your mandate. A senior consultant will respond within one business day.</p>
+    <div class="form-row">
+      <div class="form-group"><label>Your name</label><input type="text" placeholder="James Okonkwo"/></div>
+      <div class="form-group"><label>Organisation</label><input type="text" placeholder="Apex Capital"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="james@apexcapital.com"/></div>
+    <div class="form-group"><label>Role you need to fill</label><input type="text" placeholder="Chief Executive Officer"/></div>
+    <div class="form-group"><label>Mandate type</label>
+      <select><option>Retained Executive Search</option><option>Board / NED Appointment</option><option>Interim / Fractional</option><option>Leadership Advisory</option><option>Market Intelligence</option></select>
+    </div>
+    <div class="form-group"><label>Brief overview</label><textarea placeholder="Share the context, key challenges, and what success looks like in this role…"></textarea></div>
+    <button class="btn-submit" onclick="fakeSubmit('Brief received. You will hear from us within one business day.')">Send Brief</button>
+  `,
+  apply:(title)=>`
+    <h2>Apply in confidence</h2>
+    <p class="modal-sub">Applying for: <strong>${title||'this role'}</strong>. All applications are handled with absolute discretion.</p>
+    <div class="form-row">
+      <div class="form-group"><label>First name</label><input type="text" placeholder="David"/></div>
+      <div class="form-group"><label>Last name</label><input type="text" placeholder="Osei"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="david@example.com"/></div>
+    <div class="form-group"><label>LinkedIn profile URL</label><input type="url" placeholder="https://linkedin.com/in/…"/></div>
+    <div class="form-group"><label>Why are you interested?</label><textarea placeholder="Briefly describe your interest and most relevant experience…"></textarea></div>
+    <button class="btn-submit" onclick="fakeSubmit('Application received. Your consultant will be in touch within 48 hours.')">Submit Application</button>
+    <p class="modal-switch">Not the right role? <a onclick="openModal('register-candidate')">Register for all mandates →</a></p>
+  `
+};
+
+function openModal(type, extra){
+  const content = typeof MODALS[type]==='function' ? MODALS[type](extra) : MODALS[type];
+  if(!content) return;
+  document.getElementById('modalContent').innerHTML = content;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeOverlay(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModal(e){if(e.target===document.getElementById('overlay'))closeOverlay();}
+function switchTab(el){
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function fakeSubmit(msg){
+  closeOverlay();
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4500);
+}
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY>50 ? 'rgba(11,22,40,0.98)' : 'rgba(11,22,40,0.96)';
+});
+</script>
+</body>
+</html>
